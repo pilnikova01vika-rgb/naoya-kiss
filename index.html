@@ -28,6 +28,13 @@ const lines=[
 ];
 let kisses=Number(localStorage.getItem('naoyaKisses')||0);const $=id=>document.getElementById(id);
 function render(){let blush=Math.min(100,kisses*12);let i=Math.min(lines.length-1,Math.floor(blush/13));$('kissCount').textContent='💋 '+kisses+' поцелуев';$('percent').textContent=blush+'%';$('fill').style.width=blush+'%';$('bar').setAttribute('aria-valuenow',blush);$('mood').textContent=lines[i].m;$('dialogue').textContent=lines[i].t;$('status').textContent=lines[i].s;$('portrait').style.filter=blush>20?`sepia(${blush/400}) saturate(${1+blush/150})`:'';}
-function kiss(kind='face'){kisses++;localStorage.setItem('naoyaKisses',kisses);render();let wrap=$('portraitWrap'),p=document.createElement('span');p.className='pop';p.textContent=kind==='cheek'?'💋':kind==='corner'?'💗':'♥';p.style.left=(kind==='cheek'?'67%':kind==='corner'?'59%':'53%');p.style.top='53%';wrap.appendChild(p);setTimeout(()=>p.remove(),900);$('portrait').classList.remove('flinch');void $('portrait').offsetWidth;$('portrait').classList.add('flinch');}
+function kiss(kind='face'){kisses++;localStorage.setItem('naoyaKisses',kisses);render()const portraitByKiss = {
+  cheek: "assets/naoya-smug.jpg",
+  corner: "assets/naoya-blushing.jpg",
+  lips: "assets/naoya-flustered.jpg"
+};
+
+document.getElementById("portrait").src =
+  portraitByKiss[kind] || "assets/naoya-reference.jpg";;let wrap=$('portraitWrap'),p=document.createElement('span');p.className='pop';p.textContent=kind==='cheek'?'💋':kind==='corner'?'💗':'♥';p.style.left=(kind==='cheek'?'67%':kind==='corner'?'59%':'53%');p.style.top='53%';wrap.appendChild(p);setTimeout(()=>p.remove(),900);$('portrait').classList.remove('flinch');void $('portrait').offsetWidth;$('portrait').classList.add('flinch');}
 $('portraitButton').addEventListener('click',()=>kiss('face'));document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>kiss(b.dataset.kind)));$('reset').addEventListener('click',()=>{kisses=0;localStorage.removeItem('naoyaKisses');render()});render();
 </script></body></html>
