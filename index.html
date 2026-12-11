@@ -28,7 +28,7 @@ const lines=[
 ];
 let kisses=Number(localStorage.getItem('naoyaKisses')||0);const $=id=>document.getElementById(id);
 function render(){let blush=Math.min(100,kisses*12);let i=Math.min(lines.length-1,Math.floor(blush/13));$('kissCount').textContent='💋 '+kisses+' поцелуев';$('percent').textContent=blush+'%';$('fill').style.width=blush+'%';$('bar').setAttribute('aria-valuenow',blush);$('mood').textContent=lines[i].m;$('dialogue').textContent=lines[i].t;$('status').textContent=lines[i].s;$('portrait').style.filter=blush>20?`sepia(${blush/400}) saturate(${1+blush/150})`:'';}
-function kiss(kind='face'){kisses++;localStorage.setItem('naoyaKisses',kisses);render()const portraitByKiss = {
+function kiss(kind='face'){kisses++;localStorage.setItem('naoyaKisses',kisses);render();const portraitByKiss = {
   cheek: "assets/naoya-smug.jpg",
   corner: "assets/naoya-blushing.jpg",
   lips: "assets/naoya-flustered.jpg"
