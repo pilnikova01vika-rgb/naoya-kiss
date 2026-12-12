@@ -137,5 +137,16 @@ $$('[data-app]').forEach(b => {
     }
   };
 });
- Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);ds=ds[0].toUpperCase()+ds.slice(1);$('#date').textContent=ds;$('#home-date').innerHTML=ds+'<b>Наоя Зенин</b>';
+let d = new Date();
+
+let ds = new Intl.DateTimeFormat('ru-RU', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long'
+}).format(d);
+
+ds = ds[0].toUpperCase() + ds.slice(1);
+
+$('#date').textContent = ds;
+$('#home-date').innerHTML = ds + '<b>Наоя Зенин</b>';
 </script></body></html>
