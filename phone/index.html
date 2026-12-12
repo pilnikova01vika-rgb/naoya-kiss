@@ -1,10 +1,166 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09090c"><title>JJK Phones — Наоя Зенин</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090c">
+<title>JJK Phones — Наоя Зенин</title>
 <style>
-:root{--bg:#09090c;--wine:#7e2037;--pink:#efb0c1;--line:#34343e;--text:#f7f5f7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#2b1720,#111015 40%,#08080b 80%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button{font:inherit;color:inherit;cursor:pointer}.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;gap:40px}.intro{max-width:320px}.kicker{color:#d58ba0;text-transform:uppercase;letter-spacing:3px;font-size:11px}.intro h1{font-size:42px;line-height:1.04;margin:12px 0}.intro p{color:#c4bdc5;line-height:1.6;font-size:14px}.hint{border-left:2px solid var(--wine);padding-left:12px;font-size:12px;color:#aaa2ac}.phone{width:min(360px,92vw);height:min(740px,86vh);min-height:620px;border:7px solid #292930;border-radius:48px;background:#000;box-shadow:0 30px 90px #000b,0 0 0 1px #555;position:relative;padding:7px;overflow:hidden;flex-shrink:0}.screen{height:100%;border-radius:35px;overflow:hidden;position:relative;background:#101016}.statusbar{height:34px;position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 23px;font-size:11px;font-weight:650;pointer-events:none}.island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:94px;height:25px;border-radius:20px;background:#000;z-index:6}.view{position:absolute;inset:0;display:none;overflow:auto;background:#101016}.view.active{display:block}.lock{background:linear-gradient(180deg,#0005,#0002 45%,#0007),url('assets/naoya-wallpaper.webp') center 38%/cover no-repeat;text-align:center;padding:86px 20px 24px}.orb{display:none}.lock>*:not(.orb){position:relative}.date{font-size:13px;color:#f1dce3;margin-top:12px}.clock{font-size:76px;font-weight:250;letter-spacing:-4px;line-height:1.1}.lock-note{margin:44px auto 0;background:#ffffff16;border:1px solid #ffffff20;border-radius:17px;padding:12px 14px;text-align:left;backdrop-filter:blur(18px);font-size:12px;max-width:270px}.lock-note strong{display:block;margin-bottom:4px}.lock-note span{color:#e4d7de}.unlock{margin-top:24px;border:1px solid #ffffff50;background:#ffffff12;border-radius:25px;padding:11px 20px;font-size:13px}.swipe{font-size:11px;color:#c6b5bf;margin-top:16px}.home{background:#140e13;padding:56px 18px 22px}.home:before{content:"";position:absolute;inset:90px -70px auto;height:340px;border-radius:50%;background:radial-gradient(ellipse,#8f2448aa,transparent 65%);filter:blur(20px);pointer-events:none}.home>*{position:relative}.greeting{font-size:12px;color:#e4c9d2;margin:8px 0 23px}.greeting b{display:block;color:white;font-size:22px;margin-top:4px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 9px}.app{border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-size:10px;text-shadow:0 1px 5px #000}.glyph{width:53px;height:53px;border-radius:14px;display:grid;place-items:center;font-size:25px;box-shadow:0 5px 12px #0004;border:1px solid #ffffff20}.green{background:linear-gradient(145deg,#53d66b,#178a40)}.flower{background:linear-gradient(145deg,#fff,#d7d4e4);color:#e94e79}.yellow{background:linear-gradient(145deg,#fff6b8,#e6c95d);color:#6b5714}.blue{background:linear-gradient(145deg,#7ce2ff,#1378d7)}.gray{background:linear-gradient(145deg,#aeb3be,#555d6c)}.dock{position:absolute;bottom:15px;left:12px;right:12px;background:#ffffff20;border:1px solid #ffffff20;border-radius:25px;padding:10px 12px;display:flex;justify-content:space-around;backdrop-filter:blur(20px)}.dock .glyph{width:48px;height:48px}.head{position:sticky;top:0;z-index:2;background:#17171def;backdrop-filter:blur(20px);padding:48px 18px 13px;border-bottom:1px solid #ffffff0c}.back{background:#ffffff12;border:1px solid #ffffff15;border-radius:18px;padding:7px 11px;font-size:12px;color:#e7b5c5}.head h2{margin:15px 0 0;font-size:27px}.sub{color:#a6a6b0;font-size:12px;margin-top:4px}.content{padding:16px 14px 28px}.thread{display:flex;align-items:center;gap:11px;padding:13px 3px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:transparent;border-top:0;border-left:0;border-right:0}.avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#66243a,#24212b);font-weight:700;color:#f5d6e0;flex-shrink:0}.info{flex:1;min-width:0}.info strong{display:block;font-size:14px}.info span{display:block;color:#a8a4af;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.time{font-size:10px;color:#999}.bubble{max-width:84%;padding:10px 12px;border-radius:17px;font-size:13px;line-height:1.4;margin:9px 0}.them{background:#303039;border-bottom-left-radius:5px}.mine{background:#176bdb;margin-left:auto;border-bottom-right-radius:5px}.chatdate{text-align:center;color:#8f8b96;font-size:10px;margin:12px}.fake{margin-top:22px;border:1px solid #41414a;background:#202027;border-radius:20px;padding:10px 13px;color:#92909a;font-size:12px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tile{min-height:142px;border-radius:13px;padding:10px;display:flex;align-items:flex-end;font-size:12px;font-weight:650;box-shadow:inset 0 -45px 40px #0005}.p1{background:linear-gradient(145deg,#a88c87,#25202b 65%,#0c0b10)}.p2{background:linear-gradient(135deg,#2c1a21,#9b3850,#1a1119)}.p3{background:linear-gradient(145deg,#c7b59d,#594b45,#15151a)}.p4{background:linear-gradient(135deg,#4c3043,#17151b,#ad7b8d)}.card,.row{background:#1c1c24;border:1px solid #ffffff09;border-radius:13px;padding:14px;margin-bottom:10px}.card h3{margin:0 0 8px;font-size:14px}.card p{color:#c5c0ca;font-size:12px;line-height:1.55;margin:0}.card small{display:block;color:#8e8995;margin-top:10px}.row{display:flex;justify-content:space-between;align-items:center;font-size:13px}.row span{color:#a7a3ad}.profile{display:flex;align-items:center;gap:12px;margin-bottom:20px}.toast{position:absolute;z-index:12;top:48px;left:15px;right:15px;text-align:center;background:#2c2932ef;border:1px solid #ffffff1a;border-radius:14px;padding:10px;font-size:12px;display:none}.toast.show{display:block}.homebar{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:108px;height:4px;border-radius:10px;background:#fff9;z-index:10}@media(max-width:720px){.stage{padding:8px}.intro{display:none}.phone{height:min(800px,94dvh);min-height:590px;width:min(380px,96vw);border-radius:42px}.screen{border-radius:31px}}
-</style></head><body><main class="stage"><section class="intro"><div class="kicker">Jujutsu Kaisen · fan project</div><h1>В чужом<br>телефоне.</h1><p>Выбери персонажа и изучи то, что он оставил в своём смартфоне. У каждого героя будут собственная оболочка, переписки и секреты.</p><div class="hint">Прототип 01 · Наоя Зенин · iOS-inspired</div></section><section class="phone" aria-label="Интерактивный телефон Наои"><div class="screen"><div class="statusbar"><span>9:41</span><span>● ▰ ▰</span></div><div class="island"></div><div class="toast" id="toast"></div>
-<section class="view lock active" id="lock"><div class="orb"></div><div class="date" id="date">Пятница, 12 декабря</div><div class="clock">9:41</div><div class="lock-note"><strong>Сообщения · сейчас</strong><span>Ты собираешься ответить или опять будешь строить из себя принца?</span></div><button class="unlock" id="unlock">Разблокировать ↗</button><div class="swipe">Нажми, чтобы открыть телефон</div></section>
-<section class="view home" id="home"><div class="greeting">Пятница, 12 декабря<b>Наоя Зенин</b></div><div class="grid"><button class="app" data-app="messages"><span class="glyph green">●</span>Сообщения</button><button class="app" data-app="photos"><span class="glyph flower">✿</span>Фото</button><button class="app" data-app="notes"><span class="glyph yellow">≡</span>Заметки</button><button class="app" data-app="safari"><span class="glyph blue">◉</span>Safari</button><button class="app" data-app="phone"><span class="glyph green">☎</span>Телефон</button><button class="app" data-app="mail"><span class="glyph blue">✉</span>Почта</button><button class="app" data-app="calendar"><span class="glyph flower">12<br>ПТ</span>Календарь</button><button class="app" data-app="settings"><span class="glyph gray">⚙</span>Настройки</button></div><div class="dock"><button class="app" data-app="phone"><span class="glyph green">☎</span></button><button class="app" data-app="messages"><span class="glyph green">●</span></button><button class="app" data-app="safari"><span class="glyph blue">◉</span></button><button class="app" data-app="photos"><span class="glyph flower">✿</span></button></div></section><section class="view" id="appview"></section><div class="homebar" id="homebar"></div></div></section></main>
+:root{--bg:#09090c;--wine:#7e2037;--pink:#efb0c1;--line:#34343e;--text:#f7f5f7;--muted:#bcb5bf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#2b1720 0,#111015 43%,#08080b 80%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.stage{width:min(100%,1040px);display:grid;grid-template-columns:minmax(240px,1fr) 370px;gap:clamp(28px,6vw,80px);align-items:center}
+.intro{max-width:380px}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#d88da2;margin-bottom:16px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 16px}
+.intro p{font-size:14px;line-height:1.65;color:#c9c3cc;margin:0 0 16px}
+.meta{border-left:2px solid #6f3a4b;padding-left:12px;color:#b9aeb9;font-size:12px}
+.device{width:100%;max-width:370px;aspect-ratio:9/19.4;background:#060608;border:7px solid #44444a;border-radius:49px;padding:7px;box-shadow:0 25px 65px #0009,inset 0 0 0 2px #151519;justify-self:center;position:relative}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#100e12;isolation:isolate}
+.status{position:absolute;z-index:10;top:13px;left:22px;right:22px;height:20px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:white}
+.status .right{letter-spacing:2px}
+.dynamic-island{position:absolute;z-index:11;top:9px;left:50%;transform:translateX(-50%);width:92px;height:25px;border-radius:20px;background:#000}
+.view{position:absolute;inset:0;display:none;overflow:hidden}
+.view.active{display:block}
+.lock{background:#111 url('assets/naoya-wallpaper.webp') center center/cover no-repeat}
+.lock:after{content:"";position:absolute;inset:0;background:linear-gradient(#0005,#0001 34%,#0003 58%,#0008);pointer-events:none}
+.lock-content{position:absolute;z-index:2;inset:90px 20px 34px;display:flex;align-items:center;flex-direction:column;text-align:center}
+.date{font-size:13px;color:#fff;margin:5px 0 8px;text-shadow:0 1px 5px #000}
+.clock{font-size:clamp(55px,7vw,76px);font-weight:300;letter-spacing:-3px;line-height:1.1;text-shadow:0 2px 12px #0006}
+.notification{margin-top:42px;width:100%;padding:14px 14px 13px;border:1px solid #ffffff20;background:#19171bc9;backdrop-filter:blur(20px);border-radius:18px;text-align:left;box-shadow:0 8px 25px #0002}
+.notification strong{display:block;font-size:12px;margin-bottom:5px}
+.notification span{display:block;font-size:12px;line-height:1.4;color:#eee}
+.unlock{margin-top:24px;border:1px solid #ffffff36;border-radius:25px;background:#16141980;color:white;padding:13px 20px;font-size:12px;cursor:pointer;backdrop-filter:blur(12px)}
+.hint{font-size:11px;color:#ffffffb8;margin-top:15px}
+.home{padding:60px 17px 24px;background:#140e13}
+.home:before{content:"";position:absolute;inset:-18px;z-index:-1;background:linear-gradient(#09090c66,#09090c88),url('assets/naoya-wallpaper.webp') center 38%/cover no-repeat;filter:blur(14px);transform:scale(1.06);pointer-events:none}
+.greeting{font-size:12px;color:#f1dce4;margin-bottom:6px}
+.owner{font-size:22px;font-weight:750;margin-bottom:23px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 8px}
+.app{border:0;background:transparent;color:#fff;padding:0;display:flex;align-items:center;flex-direction:column;gap:6px;cursor:pointer;min-width:0;font:inherit}
+.iconbox{width:min(54px,100%);aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:25px;font-weight:500;box-shadow:inset 0 1px 1px #ffffff50,0 3px 8px #0004;text-shadow:0 1px 3px #0005}
+.green{background:linear-gradient(145deg,#53e27e,#07843c)}.blue{background:linear-gradient(145deg,#69d8ff,#1471c9)}.dark{background:linear-gradient(145deg,#37333b,#111015)}.gold{background:linear-gradient(145deg,#b9a34b,#443716)}.gray{background:linear-gradient(145deg,#d2d3d8,#737780)}
+.app-label{font-size:10px;white-space:nowrap}
+.dock{position:absolute;left:14px;right:14px;bottom:22px;padding:10px 8px;border-radius:25px;background:#ffffff17;border:1px solid #ffffff14;backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dock .iconbox{width:46px;border-radius:13px}
+.home-indicator{position:absolute;z-index:20;bottom:5px;left:50%;transform:translateX(-50%);width:108px;height:4px;border-radius:8px;background:#ffffffa8}
+.appview{background:#f6f5f7;color:#17151a;padding:58px 0 22px}
+.appbar{position:absolute;top:0;left:0;right:0;height:48px;padding:15px 16px 8px;background:#f6f5f7eF;display:flex;align-items:center;gap:12px;z-index:2;border-bottom:1px solid #ddd9df}
+.back{border:0;background:transparent;color:#087eff;font-size:14px;padding:4px 0;cursor:pointer}
+.app-title{font-size:16px;font-weight:700;flex:1;text-align:center;margin-right:36px}
+.appbody{height:100%;overflow:auto;padding:8px 14px 20px}
+.thread{display:flex;flex-direction:column;gap:10px;padding-top:12px}
+.chatname{font-size:12px;color:#777;text-align:center;margin:0 0 8px}
+.bubble{max-width:82%;padding:10px 12px;border-radius:18px;font-size:13px;line-height:1.4;white-space:pre-wrap}
+.incoming{align-self:flex-start;background:#e4e3e8;border-bottom-left-radius:5px}
+.outgoing{align-self:flex-end;background:#1685f8;color:white;border-bottom-right-radius:5px}
+.time{font-size:10px;color:#999;text-align:center;margin:4px 0}
+.listitem{padding:14px 12px;background:white;border-bottom:1px solid #e8e5e9;font-size:13px;line-height:1.45}
+.listitem strong{display:block;margin-bottom:4px}
+.note{background:#fff3b0;border-radius:12px;padding:14px;margin:10px 0;font-size:13px;line-height:1.5}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.photo-tile{min-height:110px;border-radius:12px;background:linear-gradient(145deg,#38232d,#121014);display:flex;align-items:center;justify-content:center;color:#e9c8d2;text-align:center;font-size:12px;padding:10px}
+.browserbar{background:white;border:1px solid #ddd;border-radius:10px;padding:9px;font-size:11px;color:#777;margin:4px 0 12px}
+.home-button{position:absolute;z-index:30;right:13px;top:13px;border:1px solid #ffffff55;background:#18151ab8;color:#fff;border-radius:20px;padding:7px 10px;font-size:11px;cursor:pointer;display:none}
+@media(max-width:700px){body{padding:18px}.stage{grid-template-columns:1fr;gap:22px}.intro{max-width:370px;margin:0 auto;text-align:center}.meta{display:inline-block;text-align:left}.device{width:min(82vw,350px)}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="intro">
+    <div class="kicker">Jujutsu Kaisen · fan project</div>
+    <h1>В чужом<br>телефоне.</h1>
+    <p>Выбери персонажа и изучи то, что он оставил в своём смартфоне. У каждого героя будет собственная оболочка, переписки и секреты.</p>
+    <div class="meta">Прототип 01 · Наоя Зенин · iOS-inspired</div>
+  </section>
+  <section class="device" aria-label="Интерактивный телефон Наои">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="right">● ▰ ▰</span></div>
+      <div class="dynamic-island"></div>
+      <section class="view lock active" id="lock">
+        <div class="lock-content">
+          <div class="date" id="date">Пятница, 12 декабря</div>
+          <div class="clock">9:41</div>
+          <div class="notification"><strong>Сообщения · сейчас</strong><span>Ты собираешься ответить или опять будешь строить из себя принца?</span></div>
+          <button class="unlock" id="unlock">Разблокировать ↗</button>
+          <div class="hint">Нажми, чтобы открыть телефон</div>
+        </div>
+      </section>
+      <section class="view home" id="home">
+        <div class="greeting" id="greeting">Пятница, 12 декабря</div>
+        <div class="owner">Наоя Зенин</div>
+        <div class="grid">
+          <button class="app" data-app="messages"><span class="iconbox green">●</span><span class="app-label">Сообщения</span></button>
+          <button class="app" data-app="photos"><span class="iconbox dark">✿</span><span class="app-label">Фото</span></button>
+          <button class="app" data-app="notes"><span class="iconbox gold">≡</span><span class="app-label">Заметки</span></button>
+          <button class="app" data-app="safari"><span class="iconbox blue">◎</span><span class="app-label">Safari</span></button>
+          <button class="app" data-app="phone"><span class="iconbox green">☎</span><span class="app-label">Телефон</span></button>
+          <button class="app" data-app="mail"><span class="iconbox blue">✉</span><span class="app-label">Почта</span></button>
+          <button class="app" data-app="calendar"><span class="iconbox dark" style="color:#ff658d">12<br>ПТ</span><span class="app-label">Календарь</span></button>
+          <button class="app" data-app="settings"><span class="iconbox gray">⚙</span><span class="app-label">Настройки</span></button>
+        </div>
+        <div class="dock">
+          <button class="app" data-app="phone"><span class="iconbox green">☎</span></button>
+          <button class="app" data-app="messages"><span class="iconbox green">●</span></button>
+          <button class="app" data-app="safari"><span class="iconbox blue">◎</span></button>
+          <button class="app" data-app="photos"><span class="iconbox dark">✿</span></button>
+        </div>
+      </section>
+      <section class="view appview" id="appview">
+        <div class="appbar"><button class="back" id="back">‹ Назад</button><div class="app-title" id="appTitle">Сообщения</div></div>
+        <div class="appbody" id="appBody"></div>
+      </section>
+      <button class="home-button" id="toHome">Домой</button>
+      <div class="home-indicator"></div>
+    </div>
+  </section>
+</main>
 <script>
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),lock=$('#lock'),home=$('#home'),appview=$('#appview');function show(v){[lock,home,appview].forEach(x=>x.classList.remove('active'));v.classList.add('active');$('#homebar').style.display=v===lock?'none':'block'}function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1900)}$('#unlock').onclick=()=>show(home);$('#homebar').onclick=()=>show(home);
-const chats=[{n:'Маки Зенин',a:'真',p:'Не звони мне по этому поводу.',t:'вчера',m:[['them','Не звони мне по этому поводу.'],['mine','Я ещё даже ничего не сказал.'],['them','Вот именно.'],['mine','Тц. Невоспитанная.']]},{n:'Кокичи Мута',a:'狗',p:'Файл отправлен.',t:'Пн',m:[['them','Файл отправлен. Там расписание собрания.'],['mine','Почему так поздно?'],['them','Ты сам попросил проверить всё ещё раз.'],['mine','Я попросил сделать нормально. Это разные вещи.']]},{n:'Неизвестный номер',a:'?',p:'Ты забыл свою куртку.',t:'Сб',m:[['them','Ты забыл свою куртку.'],['mine','Оставь себе.'],['them','Она дорогая.'],['mine','Я в курсе, сколько она стоит. Не трогай её.']]},{n:'О’Рэн',a:'蓮',p:'Ты всегда такой приятный?',t:'12:03',m:[['them','Ты всегда такой приятный?'],['mine','Только с теми, кто не умеет себя вести.'],['them','То есть со всеми?'],['mine','Смешно. Прямо невероятно.']]}];function head(t,s=''){return `<header class="head"><button class="back" data-back>‹ На главный экран</button><h2>${t}</h2><div class="sub">${s}</div></header>`}function bindBack(){ $$('[data-back]').forEach(b=>b.onclick=()=>show(home))}function messages(){appview.innerHTML=head('Сообщения','4 диалога · iMessage')+`<div class="content">${chats.map((c,i)=>`<button class="thread" data-chat="${i}"><span class="avatar">${c.a}</span><span class="info"><strong>${c.n}</strong><span>${c.p}</span></span><span class="time">${c.t} ›</span></button>`).join('')}</div>`;bindBack();$$('[data-chat]').forEach(b=>b.onclick=()=>chat(+b.dataset.chat))}function chat(i){let c=chats[i];appview.innerHTML=head(c.n,'iMessage · сегодня')+`<div class="content"><div class="chatdate">Сегодня</div>${c.m.map(m=>`<div class="bubble ${m[0]}">${m[1]}</div>`).join('')}<div class="fake" id="fake">iMessage　　＋</div><p class="sub">Демо-переписка. Отправка сообщений отключена.</p></div>`;bindBack();$('#fake').onclick=()=>toast('Наоя не собирается отвечать прямо сейчас.')}function photos(){appview.innerHTML=head('Фото','Библиотека · недавние')+`<div class="content"><div class="tiles"><div class="tile p1">Зеркало · 08:12</div><div class="tile p2">Без подписи</div><div class="tile p3">Семейный ужин</div><div class="tile p4">Удалённое?</div></div><p class="sub">Временные заглушки — позже заменим их на арты.</p></div>`;bindBack()}function notes(){appview.innerHTML=head('Заметки','На моём iPhone')+`<div class="content"><div class="card"><h3>Список на сегодня</h3><p>— позвонить отцу<br>— ответить на сообщения<br>— забрать костюм из ателье<br>— напомнить слугам про ужин</p><small>Изменено сегодня, 08:20</small></div><div class="card"><h3>Не забыть</h3><p>Не оставлять телефон на столе во время семейных собраний.</p><small>Изменено во вторник</small></div><div class="card"><h3>Черновик</h3><p>«Ты могла бы хотя бы предупредить, прежде чем…»<br><br><i>Черновик не сохранён.</i></p><small>Изменено вчера, 23:48</small></div></div>`;bindBack()}function safari(){appview.innerHTML=head('Safari','История · последние запросы')+`<div class="content">${[['как заставить человека отвечать быстрее','Сегодня · 00:14'],['лучший портной Киото срочно','Вчера · 18:02'],['можно ли удалить сообщение у всех','Вчера · 01:36'],['почему человек игнорирует сообщения','Вчера · 01:31'],['дорогие часы мужские ограниченная серия','Пн · 12:45']].map(x=>`<div class="row" style="display:block">${x[0]}<div class="sub">${x[1]}</div></div>`).join('')}<p class="sub">История вымышленная.</p></div>`;bindBack()}function settings(){appview.innerHTML=head('Настройки','Apple Account')+`<div class="content"><div class="profile"><span class="avatar">直</span><div><b>Naoya Zenin</b><div class="sub">Apple Account · личный</div></div></div>${[['Авиарежим','Выкл.'],['Wi-Fi','Подключено ›'],['Bluetooth','Вкл. ›'],['Аккумулятор','78% ›'],['Обои','Бордовый шёлк ›'],['Face ID и код-пароль','›']].map(x=>`<div class="row">${x[0]}<span>${x[1]}</span></div>`).join('')}<p class="sub">Стилизация, не настоящие системные настройки.</p></div>`;bindBack()}function phone(){appview.innerHTML=head('Телефон','Недавние')+`<div class="content">${[['Маки Зенин','Вчера · исходящий'],['О’Рэн','Сегодня · пропущенный'],['Отец','Пн · исходящий'],['Неизвестный номер','Сб · входящий']].map(x=>`<div class="row">${x[0]}<span>${x[1]}</span></div>`).join('')}<button class="back" id="call">Позвонить О’Рэну</button></div>`;bindBack();$('#call').onclick=()=>toast('Абонент не отвечает. Наоя раздражён.')}function mail(){appview.innerHTML=head('Почта','Входящие')+`<div class="content">${[['禪','Зенин — расписание','Подтвердите время семейного собрания.'],['✉','Ателье K.','Ваш заказ готов к выдаче.'],['!','Не прочитано (3)','Наоя пока не собирается это открывать.']].map(x=>`<div class="thread"><span class="avatar">${x[0]}</span><span class="info"><strong>${x[1]}</strong><span>${x[2]}</span></span></div>`).join('')}</div>`;bindBack()}function calendar(){appview.innerHTML=head('Календарь','Декабрь')+`<div class="content"><div class="card"><h3>12 · Пятница</h3><p>10:00 — встреча клана<br>13:30 — обед<br>16:00 — тренировка<br>19:00 — семейный ужин</p></div><div class="card"><h3>Завтра</h3><p>11:00 — «ничего срочного»<br><br><i>Наоя сам добавил это событие.</i></p></div></div>`;bindBack()}const funcs={messages,photos,notes,safari,settings,phone,mail,calendar};$$('[data-app]').forEach(b=>b.onclick=()=>{show(appview);funcs[b.dataset.app]();});let d=new Date();let ds=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);$('#date').textContent=ds[0].toUpperCase()+ds.slice(1);
-</script></body></html>
+const $=s=>document.querySelector(s);
+const views=[$('#lock'),$('#home'),$('#appview')];
+const appview=$('#appview'), appBody=$('#appBody'), appTitle=$('#appTitle'), toHome=$('#toHome');
+function showView(view){views.forEach(v=>v.classList.remove('active'));view.classList.add('active');toHome.style.display=view===$('#appview')?'block':'none';}
+$('#unlock').addEventListener('click',()=>showView($('#home')));
+function goHome(){showView($('#home'))}
+$('#back').addEventListener('click',goHome);toHome.addEventListener('click',goHome);
+const messages={
+  'Маки Зенин':[
+    ['incoming','Не звони мне по этому поводу.'],
+    ['outgoing','Я ещё даже ничего не сказал.'],
+    ['incoming','Вот именно.'],
+    ['outgoing','Тц. Невоспитанная.']
+  ],
+  'Неизвестный контакт':[
+    ['incoming','Ты собираешься ответить или опять будешь строить из себя принца?'],
+    ['outgoing','Я отвечаю тем, кто достоин моего времени.'],
+    ['incoming','То есть никому?'],
+    ['outgoing','Именно.']
+  ],
+  'Отец':[
+    ['incoming','Не позорь фамилию.'],
+    ['outgoing','Можешь не напоминать мне о том, что я и так знаю.']
+  ]
+};
+function messagesHTML(){return `<div class="thread"><div class="chatname">Недавние переписки</div>
+<div class="listitem" data-chat="Маки Зенин"><strong>Маки Зенин</strong>Вот именно.</div>
+<div class="listitem" data-chat="Неизвестный контакт"><strong>Неизвестный контакт</strong>То есть никому?</div>
+<div class="listitem" data-chat="Отец"><strong>Отец</strong>Не позорь фамилию.</div></div>`}
+function chatHTML(name){return `<div class="thread"><div class="chatname">${name} · iMessage</div>${messages[name].map(m=>`<div class="bubble ${m[0]}">${m[1]}</div>`).join('')}<div class="time">Сегодня</div></div>`}
+const apps={
+ messages:{title:'Сообщения',html:messagesHTML},
+ photos:{title:'Фото',html:()=>`<div class="photo-grid"><div class="photo-tile">Избранное<br>1 фото</div><div class="photo-tile">Клан Зенин<br>4 фото</div><div class="photo-tile">Сохранённые<br>3 фото</div><div class="photo-tile">Недавно удалённые<br>2 фото</div></div><div class="listitem" style="margin-top:10px"><strong>Недавнее фото</strong>Почему у меня в галерее столько собственных фотографий? Очевидно же.</div>`},
+ notes:{title:'Заметки',html:()=>`<div class="note"><strong>Не забыть</strong><br><br>— Позвонить отцу.<br>— Проверить расписание.<br>— Купить новый чехол. Этот уже выглядит дешёво.</div><div class="note"><strong>Личное</strong><br><br>Не отвечать ему первым.<br><br>Это не обсуждается.</div>`},
+ safari:{title:'Safari',html:()=>`<div class="browserbar">🔒 Поиск или адрес веб-сайта</div><div class="listitem"><strong>История поиска</strong>как правильно завязывать оби<br>лучшие парикмахерские Киото<br>Zenin clan — новости<br>как скрыть уведомления на iPhone</div><div class="listitem"><strong>Избранное</strong>Магазин одежды · Киото</div>`},
+ phone:{title:'Телефон',html:()=>`<div class="listitem"><strong>Недавние</strong>Отец — исходящий вызов<br><br>Маки Зенин — пропущенный<br><br>Неизвестный контакт — 2 пропущенных</div><div class="listitem"><strong>Избранные</strong>Отец · Семья</div>`},
+ mail:{title:'Почта',html:()=>`<div class="listitem"><strong>Клан Зенин</strong>Совет семьи — расписание собрания<br><span style="color:#777">Пожалуйста, не опаздывай.</span></div><div class="listitem"><strong>Магазин одежды</strong>Ваш заказ отправлен</div><div class="listitem"><strong>Неизвестный отправитель</strong>Нам нужно поговорить.</div>`},
+ calendar:{title:'Календарь',html:()=>`<div class="listitem"><strong>Пятница, 12 декабря</strong>11:00 — Тренировка<br>14:30 — Встреча с отцом<br>18:00 — Семейный ужин</div><div class="listitem"><strong>Завтра</strong>Ничего важного. Пока.</div>`},
+ settings:{title:'Настройки',html:()=>`<div class="listitem"><strong>Наоя Зенин</strong>Apple ID</div><div class="listitem">Авиарежим　○</div><div class="listitem">Wi-Fi　Подключено</div><div class="listitem">Bluetooth　Вкл.</div><div class="listitem">Обои　Наоя Зенин</div><div class="listitem">Уведомления　Вкл.</div>`}
+};
+function openApp(key){const a=apps[key];if(!a)return;appTitle.textContent=a.title;appBody.innerHTML=a.html();showView(appview);
+if(key==='messages'){appBody.querySelectorAll('[data-chat]').forEach(el=>el.addEventListener('click',()=>{const name=el.dataset.chat;appBody.innerHTML=chatHTML(name);appTitle.textContent=name;const backToList=document.createElement('button');backToList.className='back';backToList.textContent='‹ Все сообщения';backToList.style.margin='0 0 8px';backToList.onclick=()=>openApp('messages');appBody.prepend(backToList)}));}}
+document.querySelectorAll('[data-app]').forEach(btn=>btn.addEventListener('click',()=>openApp(btn.dataset.app)));
+function dateString(){const d=new Date();return new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d).replace(/^./,c=>c.toUpperCase())}
+$('#date').textContent=dateString();$('#greeting').textContent=dateString();
+</script>
+</body>
+</html>
