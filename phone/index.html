@@ -120,5 +120,22 @@ function settings(){const rows=[['Авиарежим','off'],['Wi-Fi','on'],['Bl
 function phone(){appview.innerHTML=appTop('Недавние','Телефон')+`<div class="ios-body"><div class="segmented"><span>Все</span><span class="active">Пропущенные</span></div>${[['Маки Зенин','Вчера · исходящий'],['О’Рэн','Сегодня · пропущенный'],['Отец','Пн · исходящий'],['Неизвестный номер','Сб · входящий']].map(x=>`<div class="ios-row"><span class="row-icon" style="background:#e5e5ea;color:#ff3b30">↗</span><div class="row-main"><strong>${x[0]}</strong><small>${x[1]}</small></div><span style="color:#007aff;font-size:21px">ⓘ</span></div>`).join('')}<button class="ios-row" id="call" style="width:100%;border:0;background:#fff;color:#007aff;border-radius:12px;justify-content:center;margin-top:15px">Позвонить</button></div><div class="call-tabs"><span><b>☆</b>Избранное</span><span><b>◷</b>Недавние</span><span><b>☷</b>Контакты</span><span><b>▦</b>Клавиши</span><span><b>◉</b>Голосовая</span></div>`;bindBack();$('#call').onclick=()=>toast('Абонент не отвечает. Наоя раздражён.')}
 function mail(){appview.innerHTML=appTop('Входящие','Все ящики')+`<div class="ios-body"><div class="searchbar">⌕　Поиск</div><div class="mail-label">Сегодня</div>${[['禪','Зенин — расписание','Подтвердите время семейного собрания.','09:12'],['K','Ателье K.','Ваш заказ готов к выдаче.','Вчера'],['!','Не прочитано (3)','Наоя пока не собирается это открывать.','Пн']].map(x=>`<div class="thread"><span class="avatar" style="background:${x[0]==='!'?'#ff3b30':'#777'}">${x[0]}</span><span class="info"><strong>${x[1]}</strong><span>${x[2]}</span></span><span class="time">${x[3]}</span></div>`).join('')}</div>`;bindBack()}
 function calendar(){const days=['П','В','С','Ч','П','С','В'];let cells=days.map(x=>`<span style="color:#8e8e93;font-weight:600">${x}</span>`).join('');for(let i=1;i<=31;i++){cells+=`<span class="${i===12?'selected':''}">${i}${[12,15,19].includes(i)?'<div class="event-dot"></div>':''}</span>`}appview.innerHTML=top('Календарь','')+`<div class="ios-body"><div class="ios-group" style="padding:12px"><div class="calendar-month">Декабрь 2026　⌄</div><div class="calendar-grid">${cells}</div></div><div class="section-label">Пятница, 12 декабря</div>${group([['10:00','Встреча клана'],['13:30','Обед'],['16:00','Тренировка'],['19:00','Семейный ужин']].map(x=>`<div class="ios-row"><div style="width:48px;color:#8e8e93;font-size:12px">${x[0]}</div><div class="row-main"><strong>${x[1]}</strong><small>Киото</small></div><span style="width:4px;height:34px;background:#ff3b30;border-radius:3px"></span></div>`))}<div class="note"><h3>Завтра</h3><p>11:00 — «ничего срочного»<br><br><i>Наоя сам добавил это событие.</i></p></div></div>`;bindBack()}
-const funcs={messages,photos,notes,safari,settings,phone,mail,calendar};$$('[data-app]').forEach(b=>b.onclick=()=>{show(appview);funcs[b.dataset.app]()});let d=new Date();let ds=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);ds=ds[0].toUpperCase()+ds.slice(1);$('#date').textContent=ds;$('#home-date').innerHTML=ds+'<b>Наоя Зенин</b>';
+
+const funcs = {messages, photos, notes, safari, settings, phone, mail, calendar};
+
+$$('[data-app]').forEach(b => {
+  b.onclick = () => {
+    console.log('Нажато приложение:', b.dataset.app);
+    show(appview);
+
+    const app = funcs[b.dataset.app];
+
+    if (typeof app === 'function') {
+      app();
+    } else {
+      console.error('Функция не найдена:', b.dataset.app);
+    }
+  };
+});
+ Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);ds=ds[0].toUpperCase()+ds.slice(1);$('#date').textContent=ds;$('#home-date').innerHTML=ds+'<b>Наоя Зенин</b>';
 </script></body></html>
