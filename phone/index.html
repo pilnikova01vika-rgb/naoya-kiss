@@ -34,7 +34,84 @@ const chats=[{n:'Маки Зенин',a:'真',p:'Не звони мне по э�
 function appTop(title,sub='',dark=false,back='‹ Назад'){return `<header class="ios-top ${dark?'dark':''}"><button class="ios-back" data-back>${back}</button><h2 class="ios-title">${title}</h2>${sub?`<div class="ios-subtitle">${sub}</div>`:''}</header>`}function bindBack(){ $$('[data-back]').forEach(b=>b.onclick=()=>show(home))}function group(rows){return `<div class="ios-group">${rows.join('')}</div>`}function rowIcon(key){return `<span class="row-icon" style="background:${({messages:'#34c759',photos:'#fff',notes:'#ffcc00',safari:'#007aff',phone:'#34c759',mail:'#007aff',calendar:'#fff',settings:'#8e8e93'})[key]||'#8e8e93'}">${icons[key]||''}</span>`}
 function messages(){appview.innerHTML=appTop('Сообщения','iMessage')+`<div class="ios-body"><div class="searchbar">⌕　Поиск</div>${chats.map((c,i)=>`<button class="thread" data-chat="${i}"><span class="avatar">${c.a}</span><span class="info"><strong>${c.n}</strong><span>${c.p}</span></span><span class="time">${c.t}　›</span></button>`).join('')}</div>`;bindBack();$$('[data-chat]').forEach(b=>b.onclick=()=>chat(+b.dataset.chat))}
 function chat(i){let c=chats[i];appview.innerHTML=`<div class="chat-head"><button class="ios-back" data-back>‹ Сообщения</button><div class="avatar">${c.a}</div><strong>${c.n}</strong><div class="subline">iMessage</div></div><div class="chat-body"><div class="chatdate">Сегодня</div>${c.m.map(m=>`<div class="bubble ${m[0]}">${m[1]}</div>`).join('')}<div class="chatdate">Сегодня · доставлено</div></div><div class="composer"><button class="plus" id="plus">＋</button><div class="fake-input" id="fake">iMessage</div><button class="send" id="send">↑</button></div>`;bindBack();$('#fake').onclick=()=>toast('Наоя не собирается отвечать прямо сейчас.');$('#plus').onclick=()=>toast('Вложения пока недоступны.');$('#send').onclick=()=>toast('Наоя прочитал бы это и оставил без ответа.')}
-function photos(){appview.innerHTML=appTop('Фото','Библиотека')+`<div class="ios-body"><div class="segmented"><span class="active">Все</span><span>Дни</span><span>Альбомы</span></div><div class="section-label">Недавние</div><div class="tiles"><div class="tile p1">Зеркало</div><div class="tile p2">Без подписи</div><div class="tile p3">Семейный ужин</div><div class="tile p4">Удалённое?</div><div class="tile p5">Кимоно</div><div class="tile p6">Не открывать</div></div><p class="card-note">6 фотографий · личная библиотека Наои</p></div>`;bindBack()}
+function photos(){
+  const pictures = [
+    ['naoya-01.jpg', 'Зеркало'],
+    ['naoya-02.jpg', 'Без подписи'],
+    ['naoya-03.jpg', 'Семейный ужин'],
+    ['naoya-04.jpg', 'Не удалено'],
+    ['naoya-05.jpg', 'Кимоно'],
+    ['naoya-06.jpg', 'Любимый ракурс'],
+    ['naoya-07.jpg', 'Клан Зенин'],
+    ['naoya-08.jpg', 'Случайный кадр'],
+    ['naoya-09.jpg', 'Вечер'],
+    ['naoya-10.jpg', 'Не спрашивать'],
+    ['naoya-11.jpg', 'С тренировки'],
+    ['naoya-12.jpg', 'Сохранено'],
+    ['naoya-13.jpg', 'Кто это снял?'],
+    ['naoya-14.jpg', 'Личное'],
+    ['naoya-15.jpg', 'Последнее фото']
+  ];
+
+  appview.innerHTML = top('Фото', 'Библиотека') + `
+    <div class="ios-body">
+      <div class="segmented">
+        <span class="active">Все</span>
+        <span>Дни</span>
+        <span>Альбомы</span>
+      </div>
+      <div class="section-label">Недавние</div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px">
+        ${pictures.map((p,i) => `
+          <button data-photo="${i}" aria-label="${p[1]}"
+            style="border:0;padding:0;aspect-ratio:1;background:#30202a;overflow:hidden;cursor:pointer">
+            <img src="assets/${p[0]}" alt="${p[1]}"
+              style="width:100%;height:100%;object-fit:cover;display:block"
+              onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#8c354f,#21151f)'">
+          </button>
+        `).join('')}
+      </div>
+
+      <p class="card-note">15 фотографий · личная библиотека Наои</p>
+
+      <div id="photo-viewer"
+        style="display:none;position:absolute;inset:0;z-index:50;background:#08080bf5;color:white;align-items:center;justify-content:center;flex-direction:column;padding:18px">
+        <button id="photo-close"
+          style="position:absolute;right:18px;top:42px;border:0;background:#ffffff20;border-radius:50%;width:40px;height:40px;font-size:25px;color:white">×</button>
+        <div id="photo-caption" style="margin:45px 0 15px;font-size:14px"></div>
+        <img id="photo-large" alt=""
+          style="width:100%;max-height:68%;object-fit:contain;border-radius:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:20px">
+          <button id="photo-prev" style="background:#ffffff20;border:0;border-radius:20px;padding:10px 16px;color:white">‹ Назад</button>
+          <span id="photo-count" style="font-size:12px;color:#ccc"></span>
+          <button id="photo-next" style="background:#ffffff20;border:0;border-radius:20px;padding:10px 16px;color:white">Вперёд ›</button>
+        </div>
+      </div>
+    </div>`;
+
+  bindBack();
+
+  let current = 0;
+  const viewer = $('#photo-viewer');
+
+  function openPhoto(index) {
+    current = (index + pictures.length) % pictures.length;
+    $('#photo-large').src = 'assets/' + pictures[current][0];
+    $('#photo-large').alt = pictures[current][1];
+    $('#photo-caption').textContent = pictures[current][1];
+    $('#photo-count').textContent = (current + 1) + ' / ' + pictures.length;
+    viewer.style.display = 'flex';
+  }
+
+  $$('[data-photo]').forEach(button => {
+    button.onclick = () => openPhoto(Number(button.dataset.photo));
+  });
+
+  $('#photo-close').onclick = () => viewer.style.display = 'none';
+  $('#photo-prev').onclick = () => openPhoto(current - 1);
+  $('#photo-next').onclick = () => openPhoto(current + 1);
+}
 function notes(){appview.innerHTML=appTop('Заметки','На моём iPhone')+`<div class="ios-body"><div class="searchbar">⌕　Поиск</div><div class="note"><h3>Список на сегодня</h3><p>☐ Позвонить отцу<br>☐ Ответить на сообщения<br>☐ Забрать костюм из ателье<br>☐ Напомнить слугам про ужин</p><small>Изменено сегодня, 08:20</small></div><div class="note"><h3>Не забыть</h3><p>Не оставлять телефон на столе во время семейных собраний.</p><small>Изменено во вторник</small></div><div class="note"><h3>Черновик</h3><p>«Ты могла бы хотя бы предупредить, прежде чем…»<br><br><i>Черновик не сохранён.</i></p><small>Изменено вчера, 23:48</small></div></div>`;bindBack()}
 function safari(){appview.innerHTML=appTop('Safari','История')+`<div class="ios-body"><div class="safari-address">aA　⌕ Поиск или адрес сайта　↻</div><div class="section-label">Недавно закрытые вкладки</div>${[['как заставить человека отвечать быстрее','Сегодня · 00:14'],['лучший портной Киото срочно','Вчера · 18:02'],['можно ли удалить сообщение у всех','Вчера · 01:36'],['почему человек игнорирует сообщения','Вчера · 01:31'],['дорогие часы мужские ограниченная серия','Пн · 12:45']].map(x=>`<div class="history-item">◉　${x[0]}<small>${x[1]}</small></div>`).join('')}<p class="card-note">История вымышленная.</p></div>`;bindBack()}
 function settings(){const rows=[['Авиарежим','off'],['Wi-Fi','on'],['Bluetooth','on'],['Сотовая связь','on'],['Аккумулятор','78%'],['Основные','›'],['Обои','Бордовый шёлк'],['Уведомления','›'],['Face ID и код-пароль','›']];appview.innerHTML=top('Настройки','Apple Account')+`<div class="ios-body"><div class="ios-group"><div class="ios-row"><span class="avatar">直</span><div class="row-main"><strong>Naoya Zenin</strong><small>Apple Account · личный</small></div><span class="ios-chevron">›</span></div></div><div class="ios-group">${rows.map((r,i)=>`<div class="ios-row"><span class="row-icon" style="background:${['#777','#007aff','#007aff','#34c759','#34c759','#8e8e93','#5856d6','#ff9500','#8e8e93'][i]}">${['✈','⌁','ᛒ','▮','ϟ','⚙','◐','◉','▣'][i]}</span><div class="row-main">${r[0]}</div>${['on','off'].includes(r[1])?`<button class="switch ${r[1]==='off'?'off':''}" data-switch aria-label="Переключить ${r[0]}"></button>`:`<span class="ios-subtitle">${r[1]}</span><span class="ios-chevron">›</span>`}</div>`).join('')}</div><p class="card-note">Демонстрационные настройки — изменения не влияют на устройство.</p></div>`;bindBack();$$('[data-switch]').forEach(b=>b.onclick=()=>b.classList.toggle('off'))}
