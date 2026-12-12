@@ -35,24 +35,25 @@ function appTop(title,sub='',dark=false,back='‹ Назад'){return `<header c
 function messages(){appview.innerHTML=appTop('Сообщения','iMessage')+`<div class="ios-body"><div class="searchbar">⌕　Поиск</div>${chats.map((c,i)=>`<button class="thread" data-chat="${i}"><span class="avatar">${c.a}</span><span class="info"><strong>${c.n}</strong><span>${c.p}</span></span><span class="time">${c.t}　›</span></button>`).join('')}</div>`;bindBack();$$('[data-chat]').forEach(b=>b.onclick=()=>chat(+b.dataset.chat))}
 function chat(i){let c=chats[i];appview.innerHTML=`<div class="chat-head"><button class="ios-back" data-back>‹ Сообщения</button><div class="avatar">${c.a}</div><strong>${c.n}</strong><div class="subline">iMessage</div></div><div class="chat-body"><div class="chatdate">Сегодня</div>${c.m.map(m=>`<div class="bubble ${m[0]}">${m[1]}</div>`).join('')}<div class="chatdate">Сегодня · доставлено</div></div><div class="composer"><button class="plus" id="plus">＋</button><div class="fake-input" id="fake">iMessage</div><button class="send" id="send">↑</button></div>`;bindBack();$('#fake').onclick=()=>toast('Наоя не собирается отвечать прямо сейчас.');$('#plus').onclick=()=>toast('Вложения пока недоступны.');$('#send').onclick=()=>toast('Наоя прочитал бы это и оставил без ответа.')}
 function photos(){
-  const pictures = [
-    ['naoya-01.jpg', 'Зеркало'],
-    ['naoya-02.jpg', 'Без подписи'],
-    ['naoya-03.jpg', 'Семейный ужин'],
-    ['naoya-04.jpg', 'Не удалено'],
-    ['naoya-05.jpg', 'Кимоно'],
-    ['naoya-06.jpg', 'Любимый ракурс'],
-    ['naoya-07.jpg', 'Клан Зенин'],
-    ['naoya-08.jpg', 'Случайный кадр'],
-    ['naoya-09.jpg', 'Вечер'],
-    ['naoya-10.jpg', 'Не спрашивать'],
-    ['naoya-11.jpg', 'С тренировки'],
-    ['naoya-12.jpg', 'Сохранено'],
-    ['naoya-13.jpg', 'Кто это снял?'],
-    ['naoya-14.jpg', 'Личное'],
-    ['naoya-15.jpg', 'Последнее фото']
-  ];
-
+ 
+const pictures = [
+  ['01_naoya_portrait.jpg', 'Зеркало'],
+  ['02_mirror_bicep_selfie.jpg', 'Без подписи'],
+  ['03_closeup_portrait.jpg', 'Семейный ужин'],
+  ['04_restaurant_drink.jpg', 'Не удалено'],
+  ['05_shirtless_mirror_selfie.jpg', 'Кимоно'],
+  ['06_temple_rooftop.jpg', 'Любимый ракурс'],
+  ['07_black_trousers.jpg', 'Клан Зенин'],
+  ['08_black_cat.jpg', 'Случайный кадр'],
+  ['09_temple_garden.jpg', 'Вечер'],
+  ['10_kimono_mirror_selfie.jpg', 'Не спрашивать'],
+  ['11_restaurant_side_view.jpg', 'С тренировки'],
+  ['12_zenin_crest.jpg', 'Сохранено'],
+  ['13_back_muscles.jpg', 'Кто это снял?'],
+  ['14_sashimi_and_sake.jpg', 'Личное'],
+  ['15_sleepy_closeup.jpg', 'Последнее фото']
+];
+  
   appview.innerHTML = top('Фото', 'Библиотека') + `
     <div class="ios-body">
       <div class="segmented">
