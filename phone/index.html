@@ -155,7 +155,7 @@ const pictures = [
   const galleryBack=$('#appview [data-back]');
   if(galleryBack)galleryBack.onclick=()=>{if(viewer.style.display==='flex')closePhoto();else show(home)};
 }
-function notes(){}function safari(){appview.innerHTML=appTop('Safari','История')+`<div class="ios-body"><div class="safari-address">aA　⌕ Поиск или адрес сайта　↻</div><div class="section-label">Недавно закрытые вкладки</div>${[['как заставить человека отвечать быстрее','Сегодня · 00:14'],['лучший портной Киото срочно','Вчера · 18:02'],['можно ли удалить сообщение у всех','Вчера · 01:36'],['почему человек игнорирует сообщения','Вчера · 01:31'],['как поставить код на скрытую папку 0619','Вчера · 02:17'],['дорогие часы мужские ограниченная серия','Пн · 12:45']].map(x=>`<div class="history-item">◉　${x[0]}<small>${x[1]}</small></div>`).join('')}<button id="safari-clue" style="width:100%;padding:12px;border:0;border-radius:12px;background:#7e2037;color:#fff;margin-top:12px">Сопоставить историю с заметками</button><p class="card-note">История вымышленная.</p></div>`;bindBack();$('#safari-clue').onclick=()=>{game.clue=true;game.trust+=1;toast('Похоже, код — 0619. Проверь Файлы.')}}
+function notes(){}function safari(){appview.innerHTML=appTop('Safari','История')+`<div class="ios-body"><div class="safari-address">aA　⌕ Поиск или адрес сайта　↻</div><div class="section-label">Недавно закрытые вкладки</div>${[['как заставить человека отвечать быстрее','Сегодня · 00:14'],['лучший портной Киото срочно','Вчера · 18:02'],['можно ли удалить сообщение у всех','Вчера · 01:36'],['почему человек игнорирует сообщения','Вчера · 01:31'],['как защитить личные файлы на iPhone','Вчера · 02:17'],['дорогие часы мужские ограниченная серия','Пн · 12:45']].map(x=>`<div class="history-item">◉　${x[0]}<small>${x[1]}</small></div>`).join('')}<p class="card-note">Последняя вкладка была закрыта. Запись с данными для входа не сохранилась.</p></div>`;bindBack()}
 function settings(){
  const icon=(content)=>`<svg viewBox="0 0 32 32" aria-hidden="true">${content}</svg>`;
  const rows=[
@@ -195,17 +195,17 @@ function casefile(){
   appview.innerHTML=appTop('Досье','Личное · доступ ограничен')+`<div class="ios-body">
     <div class="note"><h3>Дело № 07 — пропавший снимок</h3><p>Наоя заметил, что кто-то заходил в его телефон ночью. Он не признается, что его беспокоит не сам доступ, а то, что именно успели увидеть.</p><small>Статус: ${game.folder?'частично раскрыто':'заблокировано'}</small></div>
     <div class="ios-group">
-      <button class="ios-row" id="case-clue" style="width:100%;text-align:left;border:0;background:#fff"><span class="row-icon" style="background:#7e2037">⌕</span><div class="row-main"><strong>Собрать улики</strong><small>Проверить сообщения и историю Safari</small></div><span class="ios-chevron">›</span></button>
+      <button class="ios-row" id="case-clue" style="width:100%;text-align:left;border:0;background:#fff"><span class="row-icon" style="background:#7e2037">⌕</span><div class="row-main"><strong>Собрать улики</strong><small>Проверить переписки и календарь</small></div><span class="ios-chevron">›</span></button>
       <button class="ios-row" id="case-lock" style="width:100%;text-align:left;border:0;background:#fff"><span class="row-icon" style="background:#5856d6">▣</span><div class="row-main"><strong>Закрытая папка</strong><small>${game.folder?'Доступ открыт':'Требуется четырёхзначный код'}</small></div><span class="ios-chevron">›</span></button>
     </div>
     <div class="note"><h3>Уровень доверия Наои</h3><p>${game.trust<0?'Он раздражён твоими действиями.':game.trust===0?'Пока неясно, считает ли он тебя угрозой.':game.trust<3?'Он начинает подозревать, что ты не просто любопытствуешь.':'Он понял, что ты действительно пытаешься помочь.'}</p><small>Изменяется в зависимости от решений</small></div>
-    <p class="card-note">Подсказка: иногда ответ находится не в сообщении, а в том, что человек пытался найти в интернете.</p>
+    <p class="card-note">Подсказки разбросаны по перепискам и календарю. В заметках и браузере Наоя не оставил код.</p>
   </div>`;bindBack();
-  $('#case-clue').onclick=()=>{game.clue=true;toast('Улики отмечены. Проверь заметки и Safari.');casefile()};
+  $('#case-clue').onclick=()=>{game.clue=true;toast('Улики отмечены. Проверь переписки и календарь.');casefile()};
   $('#case-lock').onclick=()=>{if(game.folder){secretFolder()}else{passwordScreen()}};
 }
 function passwordScreen(){
-  appview.innerHTML=appTop('Закрытая папка','Введите код доступа')+`<div class="ios-body"><div class="note"><h3>Только для владельца</h3><p>Четыре цифры. На экране подсказка: «дата, которую я никогда не отмечаю в календаре».</p></div><input id="passcode" inputmode="numeric" maxlength="4" placeholder="••••" style="display:block;width:100%;padding:16px;border:1px solid #c7c7cc;border-radius:12px;font-size:24px;letter-spacing:10px;text-align:center;background:#fff;color:#111"><button id="unlock-folder" style="margin-top:12px;width:100%;padding:13px;border:0;border-radius:12px;background:#7e2037;color:#fff;font-weight:700">Проверить код</button><p class="card-note">Код можно найти, сопоставив заметку и календарь.</p></div>`;bindBack();
+  appview.innerHTML=appTop('Закрытая папка','Введите код доступа')+`<div class="ios-body"><div class="note"><h3>Только для владельца</h3><p>Четыре цифры. На экране подсказка: «дата, которую я никогда не отмечаю в календаре».</p></div><input id="passcode" inputmode="numeric" maxlength="4" placeholder="••••" style="display:block;width:100%;padding:16px;border:1px solid #c7c7cc;border-radius:12px;font-size:24px;letter-spacing:10px;text-align:center;background:#fff;color:#111"><button id="unlock-folder" style="margin-top:12px;width:100%;padding:13px;border:0;border-radius:12px;background:#7e2037;color:#fff;font-weight:700">Проверить код</button><p class="card-note">Никакая записка не содержит готового кода.</p></div>`;bindBack();
   $('#unlock-folder').onclick=()=>{const v=$('#passcode').value.trim();if(v==='0619'){game.folder=true;game.trust+=2;toast('Доступ разрешён. Наоя не оценит это.');secretFolder()}else{game.trust-=1;toast('Неверный код. Попробуй сопоставить улики.')}};
 }
 function secretFolder(){
@@ -214,15 +214,7 @@ function secretFolder(){
  $('#secret-choice2').onclick=()=>{game.trust+=2;game.ending='honest';toast('Ты решила не врать.');endingScreen()};
 }
 function endingScreen(){appview.innerHTML=appTop('Новая запись','Дело № 07')+`<div class="ios-body"><div class="note"><h3>${game.ending==='honest'?'Он прочитал сообщение.':'Телефон снова заблокирован.'}</h3><p>${game.ending==='honest'?'Наоя долго смотрит на экран, прежде чем ответить: «В следующий раз просто спроси. И не трогай мои вещи без разрешения». Это не благодарность. Но и не угроза.':'Ты ничего не сказала. Наоя заметил, что папку открывали, но не стал спрашивать. На следующий день он оставил рядом с тобой кофе — и сделал вид, что это случайность.'}</p></div><button id="restart-story" style="width:100%;padding:12px;border:0;border-radius:12px;background:#7e2037;color:#fff">Начать расследование заново</button></div>`;bindBack();$('#restart-story').onclick=()=>{game.trust=0;game.clue=false;game.folder=false;game.ending='';casefile()}}
-function files(){appview.innerHTML=appTop('Файлы','iCloud Drive · Наоя')+`<div class="ios-body"><div class="ios-group"><button class="ios-row" id="open-case" style="width:100%;border:0;background:#fff;text-align:left"><span class="row-icon" style="background:#5856d6">▣</span><div class="row-main"><strong>Личное</strong><small>${game.folder?'2 файла':'1 файл · 1 заблокирован'}</small></div><span class="ios-chevron">›</span></button><button class="ios-row" id="open-record" style="width:100%;border:0;background:#fff;text-align:left"><span class="row-icon" style="background:#7e2037">⌕</span><div class="row-main"><strong>Заметка: 0619</strong><small>Последнее изменение · 02:17</small></div><span class="ios-chevron">›</span></button></div><p class="card-note">Файлы частично синхронизированы. Некоторые записи скрыты владельцем.</p></div>`;bindBack();$('#open-case').onclick=casefile;$('#open-record').onclick=()=>{game.clue=true;toast('Подсказка: попробуй код 0619');notes()}}
-
-let d = new Date();
-let ds = new Intl.DateTimeFormat('ru-RU', {weekday:'long',day:'numeric',month:'long'}).format(d);
-ds = ds[0].toUpperCase() + ds.slice(1);
-$('#date').textContent = ds;
-$('#home-date').innerHTML = ds + '<b>Наоя Зенин</b>';
-let visitorName = '';
-function escapeHTML(value){return String(value).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function files(){appview.innerHTML=appTop('Файлы','iCloud Drive · Наоя')+`<div class="ios-body"><div class="ios-group"><button class="ios-row" id="open-case" style="width:100%;border:0;background:#fff;text-align:left"><span class="row-icon" style="background:#5856d6">▣</span><div class="row-main"><strong>Личное</strong><small>${game.folder?'2 файла':'1 файл · 1 заблокирован'}</small></div><span class="ios-chevron">›</span></button></div><p class="card-note">Личная папка заблокирована. Обычные файлы не содержат записанного пароля.</p></div>`;bindBack();$('#open-case').onclick=casefile}function escapeHTML(value){return String(value).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function personalizePhone(name){
   visitorName=name;
   const safe=escapeHTML(name);
@@ -340,7 +332,7 @@ function enhancedNotes(){
   {title:'Размеры / Пошив',tag:'Личное',preview:'Не брать шёлк у прежнего поставщика.',lines:['Не брать шёлк у прежнего поставщика, качество упало.','Кимоно и юката — только по индивидуальным меркам.']},
   {title:'После Сибуи',tag:'Стратегия',preview:'Оккоцу — временный союзник. Итадори — цель.',lines:['Оккоцу (Токио) — временный союзник на время охоты на Итадори.','Сын Тодзи — препятствие на пути к титулу главы. Не терять из виду.']},
   {title:'Kikunoi · бронь',tag:'Статус',preview:'Закрытый VIP-зал. Отдельный вход.',lines:['Забронировать закрытый зал в Kikunoi.','Отдельный вход. Никаких случайных гостей.','Водителю — быть у служебного входа к 19:00.']},
-  {title:'Не забыть код',tag:'Защищённая заметка',preview:'06 / 19. Не ставить напоминание в календарь.',lines:['06 / 19. Не ставить напоминание в календарь.']}
+
  ];
  function list(){appview.innerHTML=appTop('Заметки','На моём iPhone')+'<div class="ios-body"><div class="searchbar">Папки　·　Все заметки</div><div class="note-list">'+notes.map(function(n,i){return '<button class="note-list-item" type="button" data-note="'+i+'"><span class="note-list-icon">▤</span><span class="note-list-copy"><strong>'+n.title+'</strong><small>'+n.preview+'</small></span><span class="ios-chevron">›</span></button>'}).join('')+'</div></div>';bindBack();document.querySelectorAll('[data-note]').forEach(function(b){b.onclick=function(){open(Number(b.dataset.note))}})}
  function open(index){const n=notes[index];appview.innerHTML=appTop(n.title,'Заметки',false,'‹ Все заметки')+'<div class="ios-body note-reader"><span class="note-tag">'+n.tag+'</span><div class="note-page"><div class="note-date">Сегодня · 08:20</div><p>'+n.lines.map(escapeHTML).join('<br><br>')+'</p></div><div class="note-reader-footer">Изменено сегодня</div></div>';document.querySelector('[data-back]').onclick=list}
