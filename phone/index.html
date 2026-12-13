@@ -287,6 +287,13 @@ const phoneContacts=[
  {group:'Быт и статус',name:'Kikunoi · VIP-зал',icon:'菊',detail:'Киото · отдельный зал',status:'Только по брони'},
  {group:'Чёрный список',name:'Провал',icon:'×',detail:'Клановая линия',status:'Номер удалён'}
 ];
+function syncPlayerContact(name){
+ const display=String(name||'Ты').trim()||'Ты';
+ let contact=phoneContacts.find(function(person){return person.playerContact});
+ if(!contact){contact={group:'Личное',name:display,icon:'♡',detail:'Личный номер',status:'Не удалять',playerContact:true};phoneContacts.splice(2,0,contact)}
+ contact.name=display;
+ contact.icon=(Array.from(display)[0]||'♡').toUpperCase();
+}
 const phoneCalls=[
  {name:'Дзиничи',kind:'missed',time:'Сегодня · 09:12',detail:'Пропущенный · без ответа'},
  {name:'Дзиничи',kind:'missed',time:'Вчера · 18:05',detail:'Пропущенный · без ответа'},
@@ -360,8 +367,9 @@ chats.splice(0,chats.length,
 );
 function syncVisitorThread(name){const display=String(name||'Ты').trim()||'Ты';chats[4].n=display;chats[4].a=(Array.from(display)[0]||'♡').toUpperCase();chats[4].m=[['them','Наоя, ты опять пропал. Ты вообще собираешься мне отвечать?'],['mine','Я занят. В отличие от некоторых, у меня есть дела.'],['them','Удивительно, что ты нашёл время ответить именно на это.'],['mine','Не обольщайся, '+display+'. Просто раздражает, когда мне пишут по пять раз подряд.'],['them','А ты всё-таки читаешь каждое сообщение.'],['mine','Не делай выводов, которых не заслужила.'],['them','Тогда пригласи меня куда-нибудь — и я перестану гадать.'],['mine','Не фантазируй. В пятницу ты мне понадобишься. Восемь. Адрес отправлю позже.'],['them','По делу?'],['mine','Разумеется. Надень что-нибудь приличное.'],['them','Поручение в ресторане?'],['mine','Не задавай лишних вопросов.']];chats[4].p='Не задавай лишних вопросов.';chats[4].draft=true}
 syncVisitorThread(visitorName);
+syncPlayerContact(visitorName);
 const originalPersonalizePhone=personalizePhone;
-personalizePhone=function(name){originalPersonalizePhone(name);chats[3]={n:'Неизвестный номер',a:'?',p:'Ты забыл свою куртку.',t:'Сб',unread:true,m:[['them','Ты забыл свою куртку.'],['mine','Оставь себе.'],['them','Она дорогая.'],['mine','Я в курсе, сколько она стоит. Не трогай её.']]};syncVisitorThread(name)};
+personalizePhone=function(name){originalPersonalizePhone(name);chats[3]={n:'Неизвестный номер',a:'?',p:'Ты забыл свою куртку.',t:'Сб',unread:true,m:[['them','Ты забыл свою куртку.'],['mine','Оставь себе.'],['them','Она дорогая.'],['mine','Я в курсе, сколько она стоит. Не трогай её.']]};syncVisitorThread(name);syncPlayerContact(name)};
 const originalChat=chat;
 chat=function(index){originalChat(index);const c=chats[index];if(index===1){const dates=document.querySelectorAll('.chat-body .chatdate');if(dates.length)dates[dates.length-1].textContent='Прочитано · ответа нет'}const head=document.querySelector('.chat-head');if(head){const action=document.createElement('button');action.type='button';action.className='chat-mark-unread';action.textContent='Пометить непрочитанным';action.setAttribute('aria-label','Пометить переписку непрочитанной');head.appendChild(action);action.onclick=()=>{c.unread=true;messages()}}};funcs.phone=enhancedPhone;
 funcs.notes=enhancedNotes;
