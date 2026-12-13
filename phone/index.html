@@ -15,6 +15,10 @@
 <script>
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s),lock=$('#lock'),home=$('#home'),appview=$('#appview');
 let photoEscapeHandler=null,visitorName='';
+let ds=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ds=ds[0].toUpperCase()+ds.slice(1);
+$('#date').textContent=ds;
+$('#home-date').innerHTML=ds+'<b>Наоя Зенин</b>';
 function assetPath(filename){return new URL('./assets/'+encodeURIComponent(filename),document.baseURI).href}
 const svg=(body)=>`<svg viewBox="0 0 60 60" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const gearPoints=Array.from({length:48},(_,i)=>{const a=i*Math.PI/24-Math.PI/2;const r=i%4<2?22:17;return `${(30+Math.cos(a)*r).toFixed(2)},${(30+Math.sin(a)*r).toFixed(2)}`}).join(' ');
